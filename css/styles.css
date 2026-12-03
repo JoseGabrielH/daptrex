@@ -86,6 +86,12 @@ button { -webkit-tap-highlight-color: transparent; }
   white-space: nowrap;
 }
 
+/* Logo que gira sobre su eje */
+.logo { width: 170px; margin: 0 auto 20px; perspective: 700px; }
+.logo img { width: 100%; height: auto; animation: girar 7s linear infinite; }
+@keyframes girar { to { transform: rotateY(360deg); } }
+@media (min-width: 900px) { .logo { width: 220px; } }
+
 /* Filtros */
 .top { padding: 24px 64px 40px; }
 .filters {
