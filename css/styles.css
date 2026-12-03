@@ -5,11 +5,10 @@
 }
 
 :root {
-  --bg: #120a24;
-  --purple: #a855f7;
-  --white: #fff;
-  --dim: rgba(255, 255, 255, .5);
-  --soft: #c9a4ff;
+  --fondo: #fff;
+  --tinta: #000;
+  --gris: #6b6b6b;
+  --gris-oscuro: #444;
   --font: "Digital", "Courier New", monospace;
 }
 
@@ -22,30 +21,15 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
 
 body {
   margin: 0;
-  color: var(--white);
+  color: var(--tinta);
   font-family: var(--font);
-  background-color: var(--bg);
+  background-color: var(--fondo);
   display: flex;
   flex-direction: column;
   min-height: 100dvh;
 }
 
-/* El ladrillo queda quieto detrás de todo, así no salta ni cambia de luz */
-body::before {
-  content: "";
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 100lvh;
-  z-index: -1;
-  background-image:
-    linear-gradient(rgba(14, 7, 30, .55), rgba(14, 7, 30, .55)),
-    url("https://static.wixstatic.com/media/8594ca_26e00f0545f54be3b7a6dcd5494bedde~mv2.jpg");
-  background-size: auto, 720px auto;
-}
-
-/* Adornos blancos en los bordes de la pantalla */
+/* Adornos negros en los bordes de la pantalla */
 .borde {
   --alto-adorno: 99px;
   position: fixed;
@@ -66,6 +50,7 @@ body::before {
   width: 100lvh;
   height: var(--alto-adorno);
   background: url("https://static.wixstatic.com/media/8594ca_ca74f71203904aa3893a310eed3e5490~mv2.png") 0 0 / 323px var(--alto-adorno) repeat-x;
+  filter: brightness(0); /* la imagen original es blanca */
   transform-origin: 0 0;
   transform: rotate(-90deg) translateX(-100%);
 }
@@ -87,10 +72,10 @@ button { -webkit-tap-highlight-color: transparent; }
 }
 
 /* Logo que gira sobre su eje */
-.logo { width: 110px; margin: 0 auto 20px; perspective: 700px; }
+.logo { width: 64px; margin: 0 auto 16px; perspective: 700px; }
 .logo img { width: 100%; height: auto; animation: girar 5s linear infinite; }
 @keyframes girar { to { transform: rotateY(360deg); } }
-@media (min-width: 900px) { .logo { width: 140px; } }
+@media (min-width: 900px) { .logo { width: 80px; } }
 
 /* Filtros */
 .top { padding: 24px 64px 40px; }
@@ -102,19 +87,21 @@ button { -webkit-tap-highlight-color: transparent; }
 }
 .chip {
   padding: 6px 2px;
-  color: var(--dim);
+  color: var(--gris);
   font: 400 1.3rem var(--font);
   letter-spacing: .08em;
   text-transform: uppercase;
   background: none;
   border: 0;
   cursor: pointer;
-  transition: color .15s, text-shadow .15s;
+  transition: color .15s;
 }
-.chip:hover { color: var(--white); }
+.chip:hover { color: var(--tinta); }
 .chip[aria-pressed="true"] {
-  color: var(--white);
-  text-shadow: 0 0 8px var(--purple), 0 0 20px var(--purple);
+  color: var(--tinta);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
 }
 
 /* Catálogo: la última fila queda centrada */
@@ -152,7 +139,7 @@ button { -webkit-tap-highlight-color: transparent; }
   flex: none;
   width: calc((100% - (var(--cols) - 1) * var(--gx)) / var(--cols) - .02px);
   padding: 0;
-  color: var(--white);
+  color: var(--tinta);
   font: inherit;
   text-align: center;
   background: none;
@@ -173,7 +160,7 @@ button { -webkit-tap-highlight-color: transparent; }
   text-transform: uppercase;
 }
 .card:focus-visible, .chip:focus-visible, .arrow:focus-visible, .detail__close:focus-visible, .bag:focus-visible, .buy:focus-visible, .add:focus-visible, .cantidad button:focus-visible {
-  outline: 2px solid var(--purple);
+  outline: 2px solid var(--tinta);
   outline-offset: 3px;
 }
 
@@ -186,15 +173,15 @@ button { -webkit-tap-highlight-color: transparent; }
   padding: 0 56px 32px;
 }
 .pie a {
-  color: var(--dim);
+  color: var(--gris);
   font-size: 1.15rem;
   letter-spacing: .08em;
   text-decoration: none;
   text-transform: uppercase;
   transition: color .15s;
 }
-.pie a:hover { color: var(--white); }
-.pie a:focus-visible { outline: 2px solid var(--purple); outline-offset: 3px; }
+.pie a:hover { color: var(--tinta); }
+.pie a:focus-visible { outline: 2px solid var(--tinta); outline-offset: 3px; }
 
 /* Vista de la prenda */
 .detail {
@@ -216,7 +203,7 @@ button { -webkit-tap-highlight-color: transparent; }
   left: 12px;
   width: 44px;
   height: 44px;
-  color: var(--white);
+  color: var(--tinta);
   font: 400 2rem/1 "Courier New", monospace;
   background: none;
   border: 0;
@@ -238,47 +225,47 @@ button { -webkit-tap-highlight-color: transparent; }
   width: 36px;
   height: 56px;
   padding: 0;
-  color: var(--white);
+  color: var(--tinta);
   background: none;
   border: 0;
   cursor: pointer;
   transition: color .15s;
 }
-.arrow:hover { color: var(--purple); }
+.arrow:hover { color: var(--gris); }
 .dots { display: flex; justify-content: center; margin-top: 12px; }
 .dots button { padding: 8px 5px; background: none; border: 0; cursor: pointer; }
-.dots span { display: block; width: 6px; height: 6px; background: var(--dim); border-radius: 50%; }
-.dots button[aria-current="true"] span { background: var(--white); box-shadow: 0 0 8px var(--purple); }
+.dots span { display: block; width: 6px; height: 6px; background: var(--gris); border-radius: 50%; }
+.dots button[aria-current="true"] span { background: var(--tinta); }
 .detail__type { margin: 8px 0 0; font-size: 1.4rem; letter-spacing: .08em; text-transform: uppercase; }
 .detail__price { margin: 8px 0 0; font-size: 1.6rem; letter-spacing: .06em; }
-.detail__desc { max-width: 480px; margin: 8px 0 0; color: var(--soft); font-size: 1.05rem; line-height: 1.4; letter-spacing: .03em; }
+.detail__desc { max-width: 480px; margin: 8px 0 0; color: var(--gris-oscuro); font-size: 1.05rem; line-height: 1.4; letter-spacing: .03em; }
 .detail__actions { display: flex; gap: 10px; width: min(360px, 100%); margin-top: 16px; flex: none; }
 .detail__actions .buy { flex: 1; }
 
 .buy {
   display: block;
   padding: 12px 16px;
-  color: #12082a;
+  color: var(--fondo);
   font-size: 1.2rem;
   letter-spacing: .1em;
   text-align: center;
   text-decoration: none;
   text-transform: uppercase;
-  background: var(--white);
+  background: var(--tinta);
   transition: background .15s;
 }
-.buy:hover { background: var(--soft); }
+.buy:hover { background: var(--gris-oscuro); }
 .add {
   flex: none;
   width: 50px;
-  color: var(--white);
+  color: var(--tinta);
   font: 400 1.9rem/1 "Courier New", monospace;
   background: none;
-  border: 1px solid var(--white);
+  border: 1px solid var(--tinta);
   cursor: pointer;
   transition: color .15s, background .15s;
 }
-.add:hover { color: #12082a; background: var(--white); }
+.add:hover { color: var(--fondo); background: var(--tinta); }
 
 /* Bolsa */
 .bag {
@@ -291,8 +278,8 @@ button { -webkit-tap-highlight-color: transparent; }
   width: 44px;
   height: 44px;
   padding: 0;
-  color: var(--white);
-  background: rgba(14, 7, 30, .6);
+  color: var(--tinta);
+  background: rgba(255, 255, 255, .85);
   border: 0;
   border-radius: 50%;
   cursor: pointer;
@@ -304,10 +291,10 @@ button { -webkit-tap-highlight-color: transparent; }
   min-width: 20px;
   height: 20px;
   padding: 0 4px;
-  color: #12082a;
+  color: var(--fondo);
   font-size: .95rem;
   line-height: 20px;
-  background: var(--white);
+  background: var(--tinta);
   border-radius: 10px;
 }
 
@@ -321,7 +308,7 @@ button { -webkit-tap-highlight-color: transparent; }
 }
 .cart__box { width: min(640px, 100%); margin: 0 auto; padding: 76px 16px 40px; letter-spacing: .06em; text-transform: uppercase; font-size: 1.2rem; }
 .cart__title { margin: 0 0 24px; font-size: 1.4rem; font-weight: 400; letter-spacing: .08em; }
-.cart__empty { margin: 48px 0; text-align: center; color: var(--soft); }
+.cart__empty { margin: 48px 0; text-align: center; color: var(--gris-oscuro); }
 .linea { display: grid; grid-template-columns: 76px 1fr; gap: 16px; align-items: center; margin-bottom: 24px; }
 .linea img { width: 76px; height: 76px; object-fit: contain; }
 .linea__fila { display: flex; justify-content: space-between; align-items: center; min-height: 34px; }
@@ -330,12 +317,12 @@ button { -webkit-tap-highlight-color: transparent; }
   width: 32px;
   height: 32px;
   padding: 0;
-  color: var(--white);
+  color: var(--tinta);
   font: 400 1.3rem/1 "Courier New", monospace;
   background: none;
   border: 0;
   cursor: pointer;
 }
 .cantidad span { min-width: 22px; text-align: center; }
-.cart__total { display: flex; justify-content: space-between; margin: 8px 0 24px; padding-top: 16px; border-top: 1px solid var(--dim); font-size: 1.4rem; }
+.cart__total { display: flex; justify-content: space-between; margin: 8px 0 24px; padding-top: 16px; border-top: 1px solid var(--gris); font-size: 1.4rem; }
 
